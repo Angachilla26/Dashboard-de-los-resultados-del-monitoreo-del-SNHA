@@ -8,6 +8,9 @@ import plotly.express as px
 import plotly.graph_objects as go
 import pydeck as pdk
 import streamlit as st
+from types import SimpleNamespace
+
+import infografia
 from PIL import Image, ImageOps
 
 st.set_page_config(page_title="Red de Monitoreo de Humedales", page_icon="🌿", layout="wide")
@@ -878,6 +881,10 @@ with tab2:
     a, _ = st.columns(2)
     todos = sorted(set(df["Sitio"]) | set(dfc["Sitio"]))
     sitio = a.selectbox("Elige un humedal", todos)
+
+    # Botón para abrir la infografía del sitio elegido
+    if st.button("Ver infografía", icon=":material/article:", key="btn_infografia"):
+        infografia.abrir(sitio, SimpleNamespace(**globals()))
 
     # ===== 1. ÚLTIMA MEDICIÓN (tarjetas) =====
     st.subheader(f"Monitoreo Físicoquimico – {sitio}")
