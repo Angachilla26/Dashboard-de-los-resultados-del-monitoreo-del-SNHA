@@ -23,7 +23,7 @@ CARPETA_IMG = "img_infografia"
 
 # Dirección pública del dashboard. Cuando lo publiques en Streamlit Community Cloud,
 # pégala aquí y aparecerá un código QR en el pie. Vacío = sin QR.
-URL_DASHBOARD = ""
+URL_DASHBOARD = "https://dashboard-de-humedales.streamlit.app/"
 
 # Rangos óptimos: los mismos números que app.py usa en "Detalle por sitio".
 RANGO_PH = (6.5, 8.5)
