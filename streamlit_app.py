@@ -1115,3 +1115,15 @@ with tab2:
                     yanchor="bottom", yshift=3, font=dict(size=14, color=color_m),
                 )
             st.plotly_chart(fig_m, use_container_width=True)
+
+# Antes de imprimir: si la infografía es muy alta, se ensancha...
+while (ancho < 1300 && ancho / h.offsetHeight < PROPORCION) {
+  ancho += 10;
+  h.style.width = ancho + "px";
+}
+# ...si es muy baja, se estira repartiendo el espacio entre las secciones
+if (h.offsetHeight < altoObjetivo) {
+  ig.style.minHeight = (altoObjetivo - relleno) + "px";
+}
+# Finalmente, se escala para ocupar todo el ancho de la hoja A4
+h.style.zoom = ANCHO_A4 / ancho;
