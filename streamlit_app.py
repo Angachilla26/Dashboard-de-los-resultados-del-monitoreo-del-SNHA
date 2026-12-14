@@ -25,9 +25,21 @@ h1, h2, h3, h4 { font-family: 'Baloo 2', sans-serif !important; font-weight: 700
 </style>
 """, unsafe_allow_html=True)
 
-st.title("Red de Monitoreo Comunitario del Santuario de la Naturaleza Humedales de Angachilla")
-st.caption("Monitoreo del agua en siete sitios del Santuario.")
+import base64
 
+col_logo, col_titulo = st.columns([1, 4], vertical_alignment="center")
+with col_logo:
+    ruta_logo = "img_infografia/logo_snha.png"
+    if os.path.exists(ruta_logo):
+        with open(ruta_logo, "rb") as f:
+            logo_b64 = base64.b64encode(f.read()).decode()
+        st.markdown(
+            f'<img src="data:image/png;base64,{logo_b64}" alt="Logo del Santuario" '
+            'style="width:220px;max-width:100%;height:auto;">',
+            unsafe_allow_html=True)
+with col_titulo:
+    st.title("Red de Monitoreo Comunitario del Santuario de la Naturaleza Humedales de Angachilla")
+    st.caption("Monitoreo del agua en siete sitios del Santuario.")
 # ---------- LINKS: físico-químico ----------
 SITES = {
     "Krahmer": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRF1ytVbTax4MOv_LUW5Dv4jkqg6mWe5PeoCy1K6PMSNy8aF5db1Qmpfv3iLdIehCAvgMcmtadmLM7M/pub?gid=1505743408&single=true&output=csv",
